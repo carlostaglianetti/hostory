@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada do Explorador</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            background-color: #16213e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 { color: #e94560; }
+
+        #text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            min-height: 100px;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        button {
+            background-color: #0f3460;
+            color: white;
+            border: 2px solid #e94560;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        button:hover {
+            background-color: #e94560;
+            transform: translateY(-2px);
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <h1>Aventura na Floresta</h1>
+    <hr>
+    <div id="text">Você acorda em uma floresta escura. À sua frente, há dois caminhos.</div>
+    
+    <div id="option-buttons" class="options-container">
+        </div>
+</div>
+
+<script>
+    const textElement = document.getElementById('text');
+    const optionButtonsElement = document.getElementById('option-buttons');
+
+    // Estrutura de dados da história
+    const storyNodes = {
+        0: {
+            text: "Você acorda em uma floresta densa e sombria. O ar é frio e você ouve um uivo distante. Para onde você vai?",
+            options: [
+                { text: "Seguir a trilha de pedras", nextNode: 1 },
+                { text: "Entrar na caverna iluminada", nextNode: 2 }
+            ]
+        },
+        1: {
+            text: "A trilha leva a uma ponte velha sobre um rio furioso. A ponte parece instável.",
+            options: [
+                { text: "Atravessar a ponte com cuidado", nextNode: 3 },
+                { text: "Tentar nadar pelo rio", nextNode: 4 }
+            ]
+        },
+        2: {
+            text: "Dentro da caverna, você encontra um baú antigo cercado por tochas azuis. O que fazer?",
+            options: [
+                { text: "Abrir o baú", nextNode: 5 },
+                { text: "Ignorar e continuar explorando", nextNode: 6 }
+            ]
+        },
+        3: {
+            text: "A ponte range, mas você chega ao outro lado! Você encontra uma vila segura. Parabéns, você sobreviveu!",
+            options: [
+                { text: "Jogar Novamente", nextNode: 0 }
+            ]
+        },
+        4: {
+            text: "A correnteza era forte demais... Você foi levado pelo rio. Fim de jogo.",
+            options: [
+                { text: "Tentar Novamente", nextNode: 0 }
+            ]
+        },
+        5: {
+            text: "O baú estava cheio de ouro e um mapa mágico que te teletransportou para casa. Você está rico!",
+            options: [
+                { text: "Jogar Novamente", nextNode: 0 }
+            ]
+        },
+        6: {
+            text: "Você se perdeu na escuridão profunda da caverna e nunca mais foi visto. Fim de jogo.",
+            options: [
+                { text: "Tentar Novamente", nextNode: 0 }
+            ]
+        }
+    };
+
+    function showNode(nodeIndex) {
+        const node = storyNodes[nodeIndex];
+        textElement.innerText = node.text;
+
+        // Limpa os botões antigos
+        while (optionButtonsElement.firstChild) {
+            optionButtonsElement.removeChild(optionButtonsElement.firstChild);
+        }
+
+        // Cria os novos botões
+        node.options.forEach(option => {
+            const button = document.createElement('button');
+            button.innerText = option.text;
+            button.addEventListener('click', () => showNode(option.nextNode));
+            optionButtonsElement.appendChild(button);
+        });
+    }
+
+    // Inicia o jogo no nó 0
+    showNode(0);
+</script>
+
+</body>
+</html>
